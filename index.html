@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crown Juris Associates</title>
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "YhT2NFDYXKtl9sd_t",
+      });
+   })();
+</script>
+  <style>
+    :root{
+      --bg:#0b0b0b; --card:#111; --muted:#c9b88a; --accent:#f3c873; --btn:#c99b2a; --text:#e6d9b8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;padding:28px;display:flex;justify-content:center}
+    .wrap{max-width:820px;width:100%}
+    .card{background:var(--card);border-radius:8px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.6)}
+    header h1{margin:0;color:var(--accent);letter-spacing:1px}
+    .muted{color:var(--muted);font-size:13px;margin-top:6px}
+    .stats{display:flex;gap:10px;margin:12px 0}
+    .stat{flex:1;background:#0f0f0f;padding:12px;border-radius:6px;text-align:center}
+    .stat strong{display:block;font-size:18px;color:var(--accent)}
+    h2{margin:0 0 10px 0;color:var(--muted);font-size:16px}
+    label{display:block;font-size:13px;margin-top:8px;color:var(--muted)}
+    input,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #232323;background:#0b0b0b;color:var(--text);margin-top:6px;font-size:14px}
+    textarea{resize:vertical;min-height:120px}
+    button{margin-top:12px;background:var(--btn);border:none;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer;color:#050505}
+    .footer{font-size:12px;color:#7a6b3a;text-align:center;margin-top:18px}
+    a.smalllink{color:var(--muted);text-decoration:underline;font-size:13px}
+    .status{margin-top:8px;font-size:13px;color:var(--muted)}
+    /* responsive */
+    @media(max-width:520px){body{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card header">
+      <h1>CROWN JURIS ASSOCIATES</h1>
+      <div class="muted">Where Law Meets Excellence</div>
+    </div>
+
+    <div class="card">
+      <h2>About Us</h2>
+      <p class="muted">Crown Juris Associates is a Delhi NCR-based law firm providing corporate advisory, litigation and compliance services. (Replace this text with your actual about section.)</p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><strong>50+</strong><span class="muted">Corporate Clients</span></div>
+        <div class="stat"><strong>20+</strong><span class="muted">Ongoing Engagements</span></div>
+        <div class="stat"><strong>35+</strong><span class="muted">Individual Clients</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Contact Us</h2>
+      <form id="contact-form">
+        <label for="name">Your Name</label>
+        <input id="name" name="user_name" required>
+
+        <label for="email">Your Email</label>
+        <input id="email" name="user_email" type="email" required>
+
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="user_phone" type="tel" placeholder="+91 9XXXXXXXXX">
+
+        <label for="msg">Message / Case Details</label>
+        <textarea id="msg" name="message" required placeholder="Describe briefly..."></textarea>
+
+        <button type="submit">Send Message</button>
+        <div id="status" class="status"></div>
+      </form>
+      <p style="margin-top:10px" class="muted">Tip: Fill all required fields. You will receive a confirmation once we get your message.</p>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div class="muted">© <span id="year"></span> Crown Juris Associates — All rights reserved.</div>
+      <div style="margin-top:8px"><a class="smalllink" href="https://example.com/privacy" target="_blank">Privacy & Data Policy</a></div>
+    </div>
+  </div>
+
+  <!-- EmailJS: no-backend email sending -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+  <script>
+    // replace these 3 with your EmailJS values
+    const EMAILJS_USER_ID = 'YhT2NFDYXKtl9sd_t';
+    const EMAILJS_SERVICE_ID = 'service_y4fxn7z';
+    const EMAILJS_TEMPLATE_ID = 'template_5ypl2oo';
+
+    (function(){ emailjs.init(EMAILJS_USER_ID); })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      const btn = this.querySelector('button');
+      btn.disabled = true;
+
+      emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, this)
+        .then(function(response) {
+          status.textContent = 'Message sent — we will contact you soon.';
+          btn.disabled = false;
+          form.reset();
+        }, function(error) {
+          console.error('EmailJS error:', error);
+          status.textContent = 'Send failed. Please try again or contact via phone/email.';
+          btn.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>
